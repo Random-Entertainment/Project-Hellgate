@@ -13,6 +13,7 @@ public class PlayerInput : MonoBehaviour
     public GameObject playerShootPoint;
     public float bulletSpeed;
     public float shootCooldown;
+    float cooldownTimer;
     bool canShoot;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -62,22 +63,21 @@ public class PlayerInput : MonoBehaviour
 
     public void OnShoot()
     {
-        Debug.Log("Bullet Shot");
+        StartCoroutine(Shoot());
+    }
 
+    IEnumerator Shoot()
+    {
         if (canShoot)
         {
             GameObject bullet = Instantiate(bulletPrefab, playerShootPoint.transform.position, playerShootPoint.transform.rotation);
             Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
             rb.AddForce(playerShootPoint.transform.up * bulletSpeed, ForceMode2D.Impulse);
             canShoot = false;
-            StartCoroutine(ShootCooldown());
+            Debug.Log("Bullet Shot");
+            yield return new WaitForSeconds(shootCooldown);
+            canShoot = true;
         }
-    }
-
-    IEnumerator ShootCooldown()
-    {
-        yield return new WaitForSeconds(shootCooldown);
-        canShoot = true;
         yield break;
     }
 }
