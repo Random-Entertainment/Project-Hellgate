@@ -315,6 +315,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7898536003394632971, guid: 4c0549736b0075c47afe8daaad43563f, type: 3}
+      propertyPath: bulletSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7898536003394632971, guid: 4c0549736b0075c47afe8daaad43563f, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 5389276996231829588, guid: b963cfa1661e6674f83515b59a265fa8, type: 3}
+    - target: {fileID: 7898536003394632971, guid: 4c0549736b0075c47afe8daaad43563f, type: 3}
+      propertyPath: shootCooldown
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7898536003394632971, guid: 4c0549736b0075c47afe8daaad43563f, type: 3}
+      propertyPath: playerShootPoint
+      value: 
+      objectReference: {fileID: 1467043732}
     - target: {fileID: 8591701879865954317, guid: 4c0549736b0075c47afe8daaad43563f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.18141
@@ -419,6 +435,10 @@ PrefabInstance:
     - target: {fileID: 5389276996231829588, guid: b963cfa1661e6674f83515b59a265fa8, type: 3}
       propertyPath: m_Name
       value: Bullet
+      objectReference: {fileID: 0}
+    - target: {fileID: 7283152277873556121, guid: b963cfa1661e6674f83515b59a265fa8, type: 3}
+      propertyPath: m_GravityScale
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
