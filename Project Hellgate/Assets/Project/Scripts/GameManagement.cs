@@ -24,8 +24,8 @@ public class GameManagement : MonoBehaviour
             Debug.Log("You forgot to set the player's max. health value.");
         }
 
-        HPFill = GameObject.Find("PlayerHeart").GetComponentInChildren<Image>(); 
-        playerHealthText = GameObject.Find("PlayerHeart").GetComponentInChildren<TextMeshProUGUI>();
+        HPFill = GameObject.Find("PlayerHeartFill").GetComponentInChildren<Image>(); 
+        playerHealthText = GameObject.Find("PlayerHealthText").GetComponentInChildren<TextMeshProUGUI>();
         timer = invulnTimer;
         HPFill.fillAmount = playerCurrentHealth / 100;
         playerHealthText.SetText(playerCurrentHealth.ToString());
@@ -72,7 +72,7 @@ public class GameManagement : MonoBehaviour
         {
             playerCurrentHealth = playerMaxHealth;
         }
-        HPFill.fillAmount = playerCurrentHealth / 100;
+                   HPFill.fillAmount = playerCurrentHealth / 100;
         playerHealthText.SetText(playerCurrentHealth.ToString());
     }
 
