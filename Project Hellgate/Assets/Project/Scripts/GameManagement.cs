@@ -11,10 +11,13 @@ public class GameManagement : MonoBehaviour
     [SerializeField] TextMeshProUGUI playerHealthText;
     public float playerHealth;
     public float decayAmount;
+    public float invulnTimer;
+    public float timer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        timer = invulnTimer;
         HPFill.fillAmount = playerHealth / 100;
         playerHealthText.SetText(playerHealth.ToString());
         StartCoroutine(Decay());
@@ -40,6 +43,17 @@ public class GameManagement : MonoBehaviour
             HUDUpdate();
             yield return new WaitForSecondsRealtime(1f);
         }
+    }
+
+    public IEnumerator Invuln()
+    {
+        while (timer < invulnTimer)
+        {
+            timer += Time.deltaTime;
+            Debug.Log(timer);
+            yield return null;
+        }
+        yield break;
     }
 
     // Updates the HUD to show the player's current health - made public to be accessible to other scripts

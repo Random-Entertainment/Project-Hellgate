@@ -48,3 +48,5 @@ MonoBehaviour:
   playerHealthText: {fileID: 0}
   playerHealth: 100
   decayAmount: 1
+  invulnTimer: 3
+  timer: 0
