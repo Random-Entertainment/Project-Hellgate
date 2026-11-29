@@ -9,7 +9,8 @@ public class GameManagement : MonoBehaviour
 {
     [SerializeField] Image HPFill;
     [SerializeField] TextMeshProUGUI playerHealthText;
-    public float playerHealth;
+    public float playerMaxHealth;
+    public float playerCurrentHealth;
     public float decayAmount;
     public float invulnTimer;
     public float timer;
@@ -17,17 +18,25 @@ public class GameManagement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerCurrentHealth = playerMaxHealth;
+        if (playerCurrentHealth == 0)
+        {
+            Debug.Log("You forgot to set the player's max. health value.");
+        }
+
+        HPFill = GameObject.Find("PlayerHeart").GetComponentInChildren<Image>(); 
+        playerHealthText = GameObject.Find("PlayerHeart").GetComponentInChildren<TextMeshProUGUI>();
         timer = invulnTimer;
-        HPFill.fillAmount = playerHealth / 100;
-        playerHealthText.SetText(playerHealth.ToString());
-        StartCoroutine(Decay());
+        HPFill.fillAmount = playerCurrentHealth / 100;
+        playerHealthText.SetText(playerCurrentHealth.ToString());
+        StartCoroutine(Decay());        
         DontDestroyOnLoad(this.gameObject);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (playerHealth <= 0)
+        if (playerCurrentHealth <= 0)
         {
             GameOver();
         }
@@ -37,9 +46,9 @@ public class GameManagement : MonoBehaviour
     IEnumerator Decay()
     {
         yield return new WaitForSecondsRealtime(1f);
-        while (playerHealth > 0)
+        while (playerCurrentHealth > 0)
         {
-            playerHealth -= decayAmount;
+            playerCurrentHealth -= decayAmount;
             HUDUpdate();
             yield return new WaitForSecondsRealtime(1f);
         }
@@ -59,8 +68,12 @@ public class GameManagement : MonoBehaviour
     // Updates the HUD to show the player's current health - made public to be accessible to other scripts
     public void HUDUpdate()
     {
-        HPFill.fillAmount = playerHealth / 100;
-        playerHealthText.SetText(playerHealth.ToString());
+        if (playerCurrentHealth > playerMaxHealth)
+        {
+            playerCurrentHealth = playerMaxHealth;
+        }
+        HPFill.fillAmount = playerCurrentHealth / 100;
+        playerHealthText.SetText(playerCurrentHealth.ToString());
     }
 
     // Game Over logic. Currently reloads the active scene - can be expanded on in a later build.

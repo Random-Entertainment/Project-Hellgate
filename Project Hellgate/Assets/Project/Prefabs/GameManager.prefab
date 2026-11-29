@@ -46,7 +46,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManagement
   HPFill: {fileID: 0}
   playerHealthText: {fileID: 0}
-  playerHealth: 100
+  playerMaxHealth: 100
+  playerCurrentHealth: 0
   decayAmount: 1
   invulnTimer: 3
   timer: 0
