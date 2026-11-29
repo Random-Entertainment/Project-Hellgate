@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class HealthDecay : MonoBehaviour
+
+public class GameManagement : MonoBehaviour
 {
     [SerializeField] Image HPFill;
     [SerializeField] TextMeshProUGUI playerHealthText;
@@ -27,7 +28,7 @@ public class HealthDecay : MonoBehaviour
     IEnumerator Decay()
     {
         yield return new WaitForSecondsRealtime(1f);
-        while (playerHealth >0)
+        while (playerHealth > 0)
         {
             playerHealth -= decayAmount;
             HPFill.fillAmount = playerHealth / 100;
