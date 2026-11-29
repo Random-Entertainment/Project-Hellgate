@@ -7,10 +7,14 @@ public class EnemyMain : MonoBehaviour
     protected GameObject player;
     public float playerDamage;
     public GameManagement gameManager;
+    public int maxHP;
+    int currentHP;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        currentHP = maxHP;
         moveScript = GetComponent<Movement>();
         aimScript = GetComponent<RangeAim>();
 
@@ -29,6 +33,16 @@ public class EnemyMain : MonoBehaviour
             gameManager.HUDUpdate();
             gameManager.timer = 0;
             StartCoroutine(gameManager.Invuln());
+        }
+
+        if (other.gameObject.CompareTag("Bullet"))
+        {
+            currentHP--;
+            if (currentHP <= 0)
+            {
+                // Add logic to increase player's score here in the future
+                Destroy(gameObject);
+            }
         }
     }
 }
