@@ -5,6 +5,9 @@ public class EnemyMain : MonoBehaviour
     protected Movement moveScript; // protected allows child scripts to see and change this
     protected RangeAim aimScript;
     protected GameObject player;
+    public float playerDamage;
+    public GameManagement gameManager;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,4 +21,13 @@ public class EnemyMain : MonoBehaviour
     }
 
     // health/damage function will go here
+    void OnCollisionEnter2D(Collision2D other)
+    {       
+        if (other.gameObject == player)
+        {
+            Debug.Log("Enemy Touched Player");
+            gameManager.playerHealth -= playerDamage;
+            gameManager.HUDUpdate();
+        }
+    }
 }

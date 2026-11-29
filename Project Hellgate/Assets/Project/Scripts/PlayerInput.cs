@@ -15,10 +15,12 @@ public class PlayerInput : MonoBehaviour
     public float shootCooldown;
     float cooldownTimer;
     bool canShoot;
+    GameObject gameManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        gameManager = GameObject.Find("GameManager");
         canShoot = true;
         moveScript = GetComponent<Movement>();
         aimScript = GetComponent<RangeAim>();
