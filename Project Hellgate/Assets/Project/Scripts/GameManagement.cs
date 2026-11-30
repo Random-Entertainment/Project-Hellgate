@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,23 +10,29 @@ public class GameManagement : MonoBehaviour
 {
     [SerializeField] Image HPFill;
     [SerializeField] TextMeshProUGUI playerHealthText;
+    [SerializeField] GameObject winScreen;
     public float playerMaxHealth;
     public float playerCurrentHealth;
     public float decayAmount;
     public float invulnTimer;
     public float timer;
+    public int enemyCount;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerCurrentHealth = playerMaxHealth;
+        // Debug logic if the player's max health is not set. Safe to remove after all levels are built.
         if (playerCurrentHealth == 0)
         {
             Debug.Log("You forgot to set the player's max. health value.");
         }
 
+        playerCurrentHealth = playerMaxHealth;
+        enemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
         HPFill = GameObject.Find("PlayerHeartFill").GetComponentInChildren<Image>(); 
         playerHealthText = GameObject.Find("PlayerHealthText").GetComponentInChildren<TextMeshProUGUI>();
+        winScreen = GameObject.Find("WinScreen");
+        winScreen.SetActive(false);
         timer = invulnTimer;
         HPFill.fillAmount = playerCurrentHealth / 100;
         playerHealthText.SetText(playerCurrentHealth.ToString());
@@ -40,17 +47,21 @@ public class GameManagement : MonoBehaviour
         {
             GameOver();
         }
+        if (enemyCount <= 0)
+        {
+            WinLogic();
+        }
     }
 
     // Reduces the player's health by decayAmount every second
     IEnumerator Decay()
     {
-        yield return new WaitForSecondsRealtime(1f);
+        yield return new WaitForSeconds(1f);
         while (playerCurrentHealth > 0)
         {
             playerCurrentHealth -= decayAmount;
             HUDUpdate();
-            yield return new WaitForSecondsRealtime(1f);
+            yield return new WaitForSeconds(1f);
         }
     }
 
@@ -80,5 +91,11 @@ public class GameManagement : MonoBehaviour
     void GameOver()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    void WinLogic()
+    {
+        winScreen.SetActive(true);
+        Time.timeScale = 0;
     }
 }

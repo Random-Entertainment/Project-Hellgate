@@ -45,6 +45,7 @@ public class EnemyMain : MonoBehaviour
                 // Add logic to increase player's score here in the future
                 gameManager.playerCurrentHealth += healthAwarded;
                 gameManager.HUDUpdate();
+                gameManager.enemyCount--;
                 Destroy(gameObject);
             }
         }

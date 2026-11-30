@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1476755846406614229}
   m_Layer: 0
   m_Name: MeleeEnemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -196,3 +196,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemy
   playerDamage: 3
   gameManager: {fileID: 0}
+  maxHP: 0
+  healthAwarded: 0
