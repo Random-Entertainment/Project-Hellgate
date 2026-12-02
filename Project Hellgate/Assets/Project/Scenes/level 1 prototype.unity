@@ -275,7 +275,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1476755846406614229, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: healthAwarded
-      value: 10
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6005587365980929247, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: moveSpeed
@@ -13243,7 +13243,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1476755846406614229, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: healthAwarded
-      value: 10
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6005587365980929247, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: moveSpeed
@@ -13430,7 +13430,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1476755846406614229, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: healthAwarded
-      value: 10
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6005587365980929247, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: moveSpeed
