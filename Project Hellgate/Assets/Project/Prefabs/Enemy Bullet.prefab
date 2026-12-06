@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 109220534979913891}
   - component: {fileID: 7922597742374595705}
   - component: {fileID: 7283152277873556121}
-  - component: {fileID: 6338033784150796742}
+  - component: {fileID: -3920098144339979992}
   m_Layer: 0
   m_Name: Enemy Bullet
   m_TagString: Bullet
@@ -158,7 +158,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &6338033784150796742
+--- !u!114 &-3920098144339979992
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -167,6 +167,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 5389276996231829588}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4b426a861271a5544b125210fcd1977b, type: 3}
+  m_Script: {fileID: 11500000, guid: df292675499cb2f4097bf9437cf10f0f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletScript
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletScript

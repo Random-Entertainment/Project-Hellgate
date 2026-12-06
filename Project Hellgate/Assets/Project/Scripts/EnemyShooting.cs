@@ -18,7 +18,7 @@ public class EnemyShooting : MonoBehaviour
     {
         timer += Time.deltaTime; 
 
-        if(timer > 2 )
+        if(timer > 2)
         {
            timer = 0;
         }
