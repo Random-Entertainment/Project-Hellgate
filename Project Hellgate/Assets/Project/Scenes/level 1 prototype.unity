@@ -274,8 +274,16 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1476755846406614229, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
+      propertyPath: cooldown
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1476755846406614229, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: healthAwarded
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005587365980929247, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
+      propertyPath: moveSpeed
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8278748546106063461, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: m_Name
@@ -13234,8 +13242,16 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1476755846406614229, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
+      propertyPath: cooldown
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1476755846406614229, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: healthAwarded
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005587365980929247, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
+      propertyPath: moveSpeed
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8278748546106063461, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: m_Name
@@ -13413,8 +13429,16 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1476755846406614229, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
+      propertyPath: cooldown
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1476755846406614229, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: healthAwarded
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005587365980929247, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
+      propertyPath: moveSpeed
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8278748546106063461, guid: 5ec588edbe35da24da1a44f9de3a5340, type: 3}
       propertyPath: m_Name
@@ -13512,6 +13536,14 @@ PrefabInstance:
     - target: {fileID: 290297382024722602, guid: 793ffe27619d55c4eab1775c72005ac5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2519280053063287740, guid: 793ffe27619d55c4eab1775c72005ac5, type: 3}
+      propertyPath: cooldown
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4864738622941916431, guid: 793ffe27619d55c4eab1775c72005ac5, type: 3}
+      propertyPath: moveSpeed
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 7712507900189253159, guid: 793ffe27619d55c4eab1775c72005ac5, type: 3}
       propertyPath: m_Name
