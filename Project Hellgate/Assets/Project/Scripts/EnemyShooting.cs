@@ -1,31 +1,39 @@
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyShooting : MonoBehaviour
 { 
-    public GameObject bullet; 
-    public Transform bulletPos;
+    public Transform player;
+    public GameObject bullet;
+    private float shotcooldown;
+    public float startShotCooldown;
+   
 
-    private float timer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        shotcooldown = startShotCooldown;
     }
 
     // Update is called once per frame
     void Update()
     {
-        timer += Time.deltaTime; 
+        Vector2 direction = new Vector2(player.position.x - transform.position.x, player.position.y - transform.position.y);
 
-        if(timer > 2)
+        transform.up = direction;
+        
+        if(shotcooldown <= 0)
         {
-           timer = 0;
+            Instantiate(bullet, transform.position, transform.rotation);
+            shotcooldown = startShotCooldown;
+        }else
+        {
+           shotcooldown-= Time.deltaTime; 
         }
+        
+       
     } 
 
-    void shoot()
-    {
-        Instantiate(bullet, bulletPos.position, quaternion.identity);
-    }
+
 }
