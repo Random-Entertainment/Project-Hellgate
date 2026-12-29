@@ -23,7 +23,7 @@ public class EnemyShooting : MonoBehaviour
 
         transform.up = direction;
         
-        if(shotcooldown <= 0)
+        if(shotcooldown <= 5)
         {
             Instantiate(bullet, transform.position, transform.rotation);
             shotcooldown = startShotCooldown;

@@ -158,6 +158,74 @@ Transform:
   - {fileID: 1537277501}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &119837334
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2053137914331988871, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_Name
+      value: GameManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514235334380287800, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -22.36054
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514235334380287800, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 17.21397
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514235334380287800, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514235334380287800, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514235334380287800, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514235334380287800, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514235334380287800, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514235334380287800, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514235334380287800, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514235334380287800, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+--- !u!114 &119837335 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4902021153881387128, guid: b1647b5d805178747ba4ed2f42f6fab9, type: 3}
+  m_PrefabInstance: {fileID: 119837334}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da1259c6a68815c48b19b57d1cf1d840, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManagement
 --- !u!1 &133272742
 GameObject:
   m_ObjectHideFlags: 0
@@ -1392,9 +1460,9 @@ GameObject:
   - component: {fileID: 2041551069}
   - component: {fileID: 2041551068}
   - component: {fileID: 2041551067}
-  - component: {fileID: 2041551066}
   - component: {fileID: 2041551071}
   - component: {fileID: 2041551072}
+  - component: {fileID: 2041551073}
   m_Layer: 0
   m_Name: Square
   m_TagString: Enemy
@@ -1402,19 +1470,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2041551066
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2041551064}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc763cf46198dfd42b4dde7d91657a35, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Movement
-  moveSpeed: 3
 --- !u!50 &2041551067
 Rigidbody2D:
   serializedVersion: 5
@@ -1576,7 +1631,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemy
   playerDamage: 0
-  gameManager: {fileID: 0}
+  gameManager: {fileID: 119837335}
   maxHP: 0
   healthAwarded: 0
 --- !u!114 &2041551072
@@ -1593,7 +1648,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooting
   player: {fileID: 377064102}
   bullet: {fileID: 1447260032924033811, guid: 83843cb8cabf26c4ea54db4e9de5c74d, type: 3}
-  startShotCooldown: 0
+  startShotCooldown: 10
+--- !u!114 &2041551073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041551064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc763cf46198dfd42b4dde7d91657a35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Movement
+  moveSpeed: 1
 --- !u!1 &2128989867
 GameObject:
   m_ObjectHideFlags: 0
@@ -1605,6 +1673,7 @@ GameObject:
   - component: {fileID: 2128989870}
   - component: {fileID: 2128989869}
   - component: {fileID: 2128989868}
+  - component: {fileID: 2128989871}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1686,6 +1755,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2128989871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128989867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &2138983286
 GameObject:
   m_ObjectHideFlags: 0
@@ -1835,3 +1948,4 @@ SceneRoots:
   - {fileID: 226947497}
   - {fileID: 353508032}
   - {fileID: 2041551070}
+  - {fileID: 119837334}

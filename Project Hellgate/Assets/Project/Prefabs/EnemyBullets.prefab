@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1249798434189897114}
   m_Layer: 0
   m_Name: EnemyBullets
-  m_TagString: Untagged
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -105,3 +105,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df292675499cb2f4097bf9437cf10f0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletScript
+  speed: 1
