@@ -13,9 +13,10 @@ public class EnemyBulletDamage : MonoBehaviour
                 return;
             }
             Destroy(other.gameObject);
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); 
 
-        }
+           
+        } 
 
 
 

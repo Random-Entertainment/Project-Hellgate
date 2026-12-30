@@ -21,8 +21,11 @@ public class BulletScript : MonoBehaviour
             if (!other.gameObject.CompareTag("Bullet"))
             {
                 Destroy(gameObject);
-            }
+            } 
+
         }
+
+       
     }
 
     void OnBecameInvisible()
